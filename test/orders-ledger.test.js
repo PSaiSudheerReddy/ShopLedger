@@ -82,3 +82,11 @@ test('non-numeric string settlement is rejected without mutation', () => {
   assert.equal(db.customers[0].balance, 1232.01);
   assert.equal(db.settlements.length, 0);
 });
+
+test('settlement with fractional paise is rejected without mutation', () => {
+  const db = ledgerDb();
+  assert.equal(ledger.recordSettlement(db, 1, '1.004').ok, false);
+  assert.equal(db.customers[0].totalSettled, 1200);
+  assert.equal(db.customers[0].balance, 1232.01);
+  assert.deepEqual(db.settlements, []);
+});
